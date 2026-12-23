@@ -19,12 +19,27 @@ label{display:block;margin-bottom:8px;color:#e3edfb}
 #q{width:100%;font:inherit;font-size:20px;padding:15px 16px;border:0;border-radius:8px;color:var(--txt);background:#fff}
 :focus-visible{outline:3px solid #f59b4b;outline-offset:2px}
 button{font:inherit;cursor:pointer}
+.escolha{margin:0 0 10px;color:#e3edfb}
+.abas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px}
+.abas button{text-align:left;background:transparent;color:#fff;border:1px solid #9dbdec;border-radius:8px;padding:12px 14px;line-height:1.3}
+.abas button:hover{background:var(--azul2)}.abas b{display:block;font-size:19px}.abas span{font-size:15px;color:#e3edfb}
+.abas button[aria-pressed=true]{background:#fff;color:var(--azul2);border-color:#fff}.abas button[aria-pressed=true] span{color:var(--fraco)}
 .sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center;font-size:16px;color:#e3edfb}
 .sug button{color:#fff;background:transparent;border:1px solid #9dbdec;border-radius:6px;padding:6px 12px}.sug button:hover{background:var(--azul2)}
-.temas{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
-.temas button{background:#fff;border:1px solid var(--cin);border-radius:6px;padding:8px 14px;color:var(--txt)}.temas button:hover{background:var(--claro)}
-.temas button[aria-pressed=true]{background:var(--txt);border-color:var(--txt);color:#fff}
-#conta{margin:18px 0 6px;color:var(--fraco);font-size:16px}
+.guia{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:24px 0 0;font-size:17px}
+.guia h2{font-size:18px;margin:0 0 6px}.guia ul{margin:0;padding-left:20px}.guia li{margin-bottom:5px}.guia>div+div{color:var(--fraco)}
+details{margin:18px 0 0}summary{cursor:pointer;color:var(--azul2);font-weight:600;padding:6px 0}
+.nomes{list-style:none;margin:8px 0 0;padding:0;columns:3;column-gap:24px;font-size:17px}.nomes li{padding:4px 0;break-inside:avoid}
+.bloco{font-size:22px;margin:30px 0 8px}
+.achados{list-style:none;margin:0;padding:0}.achados li{border-top:1px solid var(--linha)}
+.achados a{display:flex;justify-content:space-between;gap:16px;padding:12px 8px;text-decoration:none}.achados a:hover{background:var(--claro)}.achados span{color:var(--fraco);text-align:right}
+.ficha h2{font-size:clamp(26px,5vw,36px);line-height:1.18;margin:18px 0 4px}.ficha .onde{color:var(--fraco);margin:0 0 18px}.ficha h3{font-size:19px;margin:26px 0 6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 8px;border-top:1px solid var(--linha);vertical-align:top}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{border-top:0;font-size:15px;color:var(--fraco);font-weight:600;vertical-align:bottom}tbody th{font-weight:400}
+.total th,.total td{font-weight:700;border-top:2px solid var(--txt)}.nota{font-size:15px;color:var(--fraco);margin:12px 0 0}
+.duas td{font-weight:600}.duas td small{display:block;font-weight:400;font-size:15px;color:var(--fraco)}
+.aviso button{color:var(--azul2);background:#fff;border:1px solid var(--cin);border-radius:6px;padding:7px 12px;margin:0 8px 8px 0}.aviso{margin:6px 0 0}
+#conta{margin:22px 0 10px;font-size:19px}#conta:empty,.aviso:empty{display:none}
 #lista{list-style:none;margin:0;padding:0}
 #lista li{border-top:1px solid var(--linha)}
 #lista a{display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:center;padding:20px 8px;color:inherit;text-decoration:none}
@@ -33,7 +48,7 @@ button{font:inherit;cursor:pointer}
 .curta{display:block;color:var(--fraco);font-size:17px}
 .num{font-size:14px;color:var(--fraco);line-height:1.3;text-align:right}.num b{display:block;font-size:25px;line-height:1.15;color:var(--txt)}
 mark{background:#ffe2c4;color:inherit;border-radius:2px;padding:0 1px}
-article{padding:8px 0 12px}article:focus,article:focus-visible{outline:none}
+article{padding:8px 0 12px}article:focus,article:focus-visible,#ficha:focus{outline:none}
 article h2{font-size:clamp(26px,5vw,36px);line-height:1.18;margin:0 0 12px;text-wrap:balance}
 .resp{font-size:21px;line-height:1.5;margin:0 0 28px}
 article h3{font-size:19px;margin:0 0 12px}
@@ -59,35 +74,45 @@ footer{margin-top:28px;padding:22px 0 48px;border-top:1px solid var(--linha);col
 [hidden]{display:none!important}
 .js article:not(.aberto){display:none}
 @media(max-width:620px){#lista a{grid-template-columns:1fr;gap:8px}.num{text-align:left}.num b{display:inline;font-size:20px;margin-right:6px}
-.graf li{grid-template-columns:1fr;gap:3px;padding:7px 0}.polos{margin-left:0}dl div{grid-template-columns:1fr;gap:0}header{padding:28px 0 24px}.resp{font-size:19px}}
+.abas{grid-template-columns:1fr 1fr}.guia{grid-template-columns:1fr;gap:16px}.nomes{columns:2}th,td{padding:8px 4px}table{font-size:16px}.graf li{grid-template-columns:1fr;gap:3px;padding:7px 0}.polos{margin-left:0}dl div{grid-template-columns:1fr;gap:0}header{padding:28px 0 24px}.resp{font-size:19px}}
 </style>
 </head>
 <body>
 <script>document.body.classList.add('js')</script>
 <header><div class="w">
 <h1>O que os números dizem sobre o futebol</h1>
-<form role="search" onsubmit="return false">
-<label for="q">Pesquise um jogador, uma posição ou um assunto</label>
-<input id="q" type="search" autocomplete="off" placeholder="Ex.: Gerson, lateral, Copinha">
+<p class="escolha">Escolha primeiro onde quer pesquisar:</p>
+<div class="abas" role="group" aria-label="Onde pesquisar">{{ABAS}}</div>
+<form role="search">
+<label for="q"></label>
+<input id="q" type="search" autocomplete="off" enterkeyhint="search">
+<div class="sug"></div>
 </form>
-<div class="sug"><span>Experimente:</span>{{SUGESTOES}}</div>
 </div></header>
 <main class="w">
 <div id="inicio">
-<div class="temas" role="group" aria-label="Escolha um tema"><button type="button" data-tema="" aria-pressed="true">Tudo</button>{{TEMAS}}</div>
 <p id="conta" role="status" aria-live="polite"></p>
+<div class="aviso" id="aviso"></div>
+<div class="guia"><div><h2>O que dá para pesquisar aqui</h2><ul id="pode"></ul></div><div><h2>O que não dá</h2><ul id="nao"></ul></div></div>
+<details id="todos"><summary></summary><ul class="nomes"></ul></details>
+<div id="fichas"></div>
+<h2 class="bloco" id="tit"></h2>
 <ul id="lista">{{LISTA}}</ul>
 </div>
-<div id="leitura"><button type="button" class="voltar" hidden>← Voltar às perguntas</button>
+<div id="leitura"><button type="button" class="voltar" hidden>← Voltar à pesquisa</button>
+<div id="ficha" class="ficha" tabindex="-1" hidden></div>
 {{ARTIGOS}}
 </div>
 </main>
-<footer><div class="w">Feito por Felipe Soares com dados da API-Football, do ogol e da StatsBomb. Números até dezembro de 2026. Estudo independente, sem vínculo com os clubes.</div></footer>
+<footer><div class="w">Feito por Felipe Soares com dados da API-Football, do ogol e da StatsBomb. Números do Cruzeiro até dezembro de 2026. Estudo independente, sem vínculo com os clubes.</div></footer>
 <script type="application/json" id="indice">{{INDICE}}</script>
+<script type="application/json" id="areas">{{AREAS}}</script>
+<script type="application/json" id="dados">{{FICHAS}}</script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const I=JSON.parse($('#indice').textContent),q=$('#q'),conta=$('#conta'),lista=$('#lista'),voltar=$('.voltar'),titulo=document.title;let tema='',rolagem=0;
+const ler=x=>JSON.parse($(x).textContent),I=ler('#indice'),AREAS=ler('#areas'),D=ler('#dados'),q=$('#q'),conta=$('#conta'),lista=$('#lista'),voltar=$('.voltar'),titulo=document.title;
+let area=AREAS[0],rolagem=0;const A=id=>AREAS.find(a=>a.id===id);
 // tira acentos sem mudar o tamanho do texto, para o destaque cair no lugar certo
 const sa=t=>Array.from(t,c=>{const x=c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();return x.length===c.length?x:c}).join('');
 const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -100,35 +125,114 @@ function padrao(p){
 }
 const vazias=/^(o|a|os|as|de|da|do|das|dos|e|em|no|na|nos|nas|um|uma|x|ou|que|com|para|por|qual|quem|como|quanto|quantos|quantas|foi|sao|ser|vai|vao|tem|mais|melhor|melhores)$/;
 const itens=$$('#lista li').map((li,ordem)=>{const p=li.querySelector('strong'),r=li.querySelector('.curta'),d=I[li.dataset.id];
-  return{li,ordem,p,r,pt:p.textContent,rt:r.textContent,sp:sa(p.textContent),sr:sa(r.textContent+' '+d.m),st:sa(d.t)}});
-function marca(t,re){let o='',f=0;for(const m of sa(t).matchAll(re)){o+=esc(t.slice(f,m.index))+'<mark>'+esc(t.slice(m.index,m.index+m[0].length))+'</mark>';f=m.index+m[0].length}return o+esc(t.slice(f))}
-function busca(){
-  const todas=sa(q.value).split(/[^a-z0-9]+/).filter(Boolean);let ps=todas.filter(p=>!vazias.test(p));if(!ps.length)ps=todas.filter(p=>p.length>3);
-  const pad=ps.map(padrao),on=pad.length>0,re=on?new RegExp(pad.join('|'),'g'):null,tem=t=>pad.filter(p=>new RegExp(p).test(t)).length;
-  let melhor=0;
-  for(const i of itens){const tudo=tem(i.sp+' \n '+i.sr+' \n '+i.st);i.ac=on?tudo:0;melhor=Math.max(melhor,tudo);i.nota=on?tudo*100+tem(i.sp)*9+tem(i.sr)*4+tem(i.st):0}
-  // frase inteira digitada: mostra quem tem mais palavras dela, em vez de exigir todas
-  const minimo=on?Math.max(1,pad.length<=2?pad.length:Math.min(melhor,Math.ceil(pad.length*.5))):0;let n=0;
-  const seg=pad.length===2&&melhor<2?1:minimo;
-  for(const i of itens){const ok=(!on||i.ac>=seg)&&(!tema||i.li.dataset.tema.split(' ').includes(tema));i.li.hidden=!ok;if(ok)n++;i.p.innerHTML=on&&ok?marca(i.pt,re):esc(i.pt);i.r.innerHTML=on&&ok?marca(i.rt,re):esc(i.rt)}
-  [...itens].sort((a,b)=>b.nota-a.nota||a.ordem-b.ordem).forEach(i=>lista.appendChild(i.li));
-  const t=q.value.trim(),nome=tema?' em '+$('.temas [aria-pressed=true]').textContent:'';
-  conta.textContent=n===0?'Ainda não tenho resposta para “'+t+'”'+nome+'. Tente outra palavra ou escolha um tema.':!on?n+' perguntas respondidas'+nome+'. Toque em uma para ler.':n+(n===1?' resposta':' respostas')+' para “'+t+'”'+nome+'.';
+  return{li,ordem,area:li.dataset.area,p,r,pt:p.textContent,rt:r.textContent,sp:sa(p.textContent),sr:sa(r.textContent+' '+d.m),st:sa(d.t)}});
+// fichas: cada nome pertence a uma só parte do site
+const F=[];const limpa=t=>sa(t).replace(/[^a-z0-9]+/g,' ').trim();
+const nova=(ar,tipo,x,extra)=>F.push({ar,tipo,x,h:ar+'/'+(tipo==='sel'?'selecao-':'')+x.id,nome:limpa(x.n),alvo:' '+limpa([x.n,x.k||'',extra||''].join(' '))});
+D.cruzeiro.forEach(x=>nova('cruzeiro','jog',x));D.selecoes.forEach(x=>nova('copa','sel',x));D.copa.forEach(x=>nova('copa','cop',x,x.t+(x.id==='cristiano-ronaldo'?' cr7':'')));D.base.forEach(x=>nova('base','clu',x));
+const porH=Object.fromEntries(F.map(f=>[f.h,f])),soma=(l,i)=>l.reduce((s,x)=>s+x[i],0),pl=(n,a,b)=>n+' '+(n===1?a:b);
+const link=(f,t)=>'<a href="#'+f.h+'">'+esc(t||f.x.n)+'</a>';
+const resumo=f=>f.tipo==='jog'?pl(soma(f.x.a,1),'jogo','jogos')+(f.x.g?', goleiro':', '+pl(soma(f.x.a,3),'gol','gols')):f.tipo==='sel'?'seleção, '+pl(f.x.v[0],'jogo','jogos'):f.tipo==='cop'?f.x.t+', '+pl(f.x.v[0],'jogo','jogos')+(f.x.g?', goleiro':', '+pl(f.x.v[1],'gol','gols')):pl(f.x.v[0],'Copinha','Copinhas')+', '+pl(f.x.v[2],'garoto','garotos');
+const tab=(cab,lin,cls)=>'<table class="'+(cls||'')+'">'+(cab?'<thead><tr>'+cab.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead>':'')+'<tbody>'+lin.map(l=>'<tr'+(l.total?' class="total"':'')+'>'+l.map((c,i)=>i?'<td>'+c+'</td>':'<th scope="row">'+c+'</th>').join('')+'</tr>').join('')+'</tbody></table>';
+const lugar=(x,i)=>{const v=x.v[i];if(!v)return'';const n=D.copa.filter(y=>y.v[i]>v).length+1;return n<=10?'<small>'+(n===1?'o maior número da Copa':n+'º maior número da Copa')+'</small>':''};
+function monta(f){
+  const x=f.x;let h='<h2>'+esc(x.n)+'</h2>';
+  if(f.tipo==='jog'){
+    const tot=(l,ini)=>{const r=['Total',...l[0].slice(1).map((_,i)=>soma(l,i+1))];r.total=1;return r};
+    h+='<p class="onde">No Cruzeiro'+(x.g?', goleiro':'')+'. Jogos oficiais de 2024 a 2026.</p>';
+    let l=x.g?x.a.map(a=>[a[0],a[1],a[2],a[6]]):x.a.map(a=>[a[0],a[1],a[2],a[3],a[5]]);if(l.length>1)l.push(tot(l));
+    h+=tab(x.g?['Ano','Jogos','Como titular','Sem sofrer gol']:['Ano','Jogos','Como titular','Gols','Assistências'],l);
+    const pen=soma(x.a,4),g=soma(x.a,3);if(pen)h+='<p class="nota">'+(pen===g?'Todos os gols foram':pen===1?'1 dos '+g+' gols foi':pen+' dos '+g+' gols foram')+' de pênalti.</p>';
+    const c={};x.c.forEach(y=>{const k=c[y[1]]=c[y[1]]||[y[1],0,0,0];k[1]+=y[2];k[2]+=y[3];k[3]+=y[4]});const cs=Object.values(c).sort((a,b)=>b[1]-a[1]);
+    if(cs.length>1)h+='<h3>Por campeonato'+(x.a.length>1?', somando os anos':'')+'</h3>'+tab(x.g?['Campeonato','Jogos']:['Campeonato','Jogos','Gols','Assistências'],cs.map(k=>x.g?k.slice(0,2):k));
+    h+='<p class="nota">'+(x.g?'“Sem sofrer gol” conta os jogos em que ele ficou do começo ao fim e o Cruzeiro não levou gol. ':'')+'Amistosos e disputas de pênaltis não entram. Dados da API-Football.</p>';
+  }else if(f.tipo==='cop'){
+    const v=x.v,s=F.find(y=>y.tipo==='sel'&&y.x.n===x.t),n=(i,r)=>[r,v[i]+lugar(x,i)];
+    h+='<p class="onde">'+link(s)+(x.g?', goleiro':'')+'. Só jogos da Copa do Mundo de 2022.</p>';
+    const l=[['Jogos',v[0]]];if(x.g)l.push(n(8,'Defesas'));
+    if(!x.g||v[1])l.push(['Gols',v[1]+(v[2]?' ('+v[2]+' de pênalti)':'')+lugar(x,1)]);if(!x.g||v[3])l.push(n(3,'Assistências'));
+    if(!x.g)l.push(n(4,'Chutes'),n(5,'Passes que viraram chute'),n(6,'Dribles certos'),n(7,'Bolas roubadas'));
+    h+=tab(null,l,'duas')+'<p class="nota">Bolas roubadas são desarmes e interceptações em que o time ficou com a bola. Disputas de pênaltis não entram. Dados: StatsBomb Open Data.</p>'+LOGO;
+  }else if(f.tipo==='sel'){
+    const js=F.filter(y=>y.tipo==='cop'&&y.x.t===x.n).sort((a,b)=>b.x.v[1]-a.x.v[1]||b.x.v[3]-a.x.v[3]||b.x.v[0]-a.x.v[0]);
+    h+='<p class="onde">Seleção. Só jogos da Copa do Mundo de 2022.</p>'+tab(null,[['Jogos',x.v[0]],['Gols marcados',x.v[1]],['Gols sofridos',x.v[2]]],'duas')
+      +'<h3>Quem entrou em campo</h3>'+tab(['Jogador','Jogos','Gols','Assistências'],js.map(y=>[link(y),y.x.v[0],y.x.v[1],y.x.v[3]]))+'<p class="nota">Disputas de pênaltis não entram. Dados: StatsBomb Open Data.</p>'+LOGO;
+  }else{
+    const v=x.v;h+='<p class="onde">Na Copinha, de 2017 a 2023.</p>'+tab(null,[['Copinhas que disputou',v[0]+' de 6<small>em 2021 não houve</small>'],['Até onde chegou',v[1]],['Garotos que jogaram a última Copinha pelo clube',v[2]],['Desses, quantos chegaram longe',v[3]]],'duas')
+      +'<p class="nota">Chegar longe é jogar 15 partidas ou mais numa temporada, na Série A ou numa liga forte da Europa, em até 3 anos. Dados do ogol.</p>';
+  }
+  return h;
 }
+const LOGO='<p class="nota"><img src="img/statsbomb_logo.png" alt="StatsBomb" width="130"></p>';
+// nomes: todas as palavras digitadas precisam começar um nome da ficha
+function acha(t,ar){
+  const ps=limpa(t).split(' ').filter(p=>p&&!/^(o|a|de|da|do|e|x|ou)$/.test(p));if(!ps.length)return[];
+  const tem=(f,x)=>ps.every(p=>(' '+x).includes(' '+p)),n=limpa(t);let l=F.filter(f=>f.ar===ar&&tem(f,f.alvo));
+  // quem tem a palavra no nome conhecido vem sozinho; nome do meio, apelido e seleção só valem se ninguém tiver
+  const c=l.filter(f=>tem(f,f.nome));l=c.length?c:l.filter(f=>f.tipo!=='cop'||ps.some(p=>(' '+f.nome).includes(' '+p))||p7(ps));
+  return l.sort((a,b)=>(b.nome===n)-(a.nome===n)||(b.nome.startsWith(n))-(a.nome.startsWith(n))||(b.tipo==='sel')-(a.tipo==='sel'));
+}
+const p7=ps=>ps.length===1&&ps[0]==='cr7';
+const dist=(a,b)=>{let l=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const m=[i];for(let j=1;j<=b.length;j++)m[j]=Math.min(l[j]+1,m[j-1]+1,l[j-1]+(a[i-1]!==b[j-1]));l=m}return l[b.length]};
+function quase(t){const n=limpa(t),k=n.length>=9?2:n.length>=5?1:0;if(!k)return[];
+  return F.map(f=>[Math.min(dist(n,f.nome),...f.nome.split(' ').filter(p=>p.length>3).map(p=>dist(n,p))),f]).filter(x=>x[0]<=k).sort((a,b)=>a[0]-b[0]||(b[1].ar===area.id)-(a[1].ar===area.id)).slice(0,4).map(x=>x[1])}
+function marca(t,re){let o='',f=0;for(const m of sa(t).matchAll(re)){o+=esc(t.slice(f,m.index))+'<mark>'+esc(t.slice(m.index,m.index+m[0].length))+'</mark>';f=m.index+m[0].length}return o+esc(t.slice(f))}
+function perguntas(t,ar){
+  const todas=sa(t).split(/[^a-z0-9]+/).filter(Boolean);let ps=todas.filter(p=>!vazias.test(p));if(!ps.length)ps=todas.filter(p=>p.length>3);
+  const pad=ps.map(padrao),tem=x=>pad.filter(p=>new RegExp(p).test(x)).length,doA=itens.filter(i=>i.area===ar);let melhor=0;if(!pad.length)return{l:[],re:null};
+  const n=new Map(doA.map(i=>{const k=tem(i.sp+' \n '+i.sr+' \n '+i.st);melhor=Math.max(melhor,k);return[i,k]}));
+  // frase inteira digitada: mostra quem tem mais palavras dela, em vez de exigir todas
+  const min=Math.max(1,pad.length<=2?pad.length:Math.min(melhor,Math.ceil(pad.length*.5)));
+  const nota=i=>n.get(i)*100+tem(i.sp)*9+tem(i.sr)*4+tem(i.st);
+  return{l:doA.filter(i=>n.get(i)>=min).sort((a,b)=>nota(b)-nota(a)||a.ordem-b.ordem),re:new RegExp(pad.join('|'),'g')};
+}
+function busca(){
+  const t=q.value.trim(),on=limpa(t).length>0&&limpa(t)!==limpa(area.nome)&&!!D[area.id],fs=on?acha(t,area.id):[],pg=on?perguntas(t,area.id):{l:itens.filter(i=>i.area===area.id).sort((a,b)=>a.ordem-b.ordem),re:null};
+  $('.guia').hidden=on&&(fs.length||pg.l.length);$('#todos').hidden=on||!area.lista;
+  itens.forEach(i=>{const ok=pg.l.includes(i);i.li.hidden=!ok;i.p.innerHTML=ok&&pg.re?marca(i.pt,pg.re):esc(i.pt);i.r.innerHTML=ok&&pg.re?marca(i.rt,pg.re):esc(i.rt)});pg.l.forEach(i=>lista.appendChild(i.li));
+  $('#tit').hidden=!pg.l.length;$('#tit').textContent=on?(fs.length?'Perguntas que falam disso':'Perguntas respondidas'):'Perguntas já respondidas';
+  // nome exato, ou um só encontrado: a ficha já abre com os números
+  let h='';if(fs.length){const um=fs.length===1||fs[0].nome===limpa(t),r=um?fs.slice(1):fs;if(um)h='<div class="ficha">'+monta(fs[0])+'</div>';
+    if(r.length)h+='<h2 class="bloco">'+(um?'Outros nomes parecidos':'Qual deles?')+'</h2><ul class="achados">'+r.slice(0,40).map(f=>'<li><a href="#'+f.h+'"><b>'+esc(f.x.n)+'</b><span>'+esc(resumo(f))+'</span></a></li>').join('')+'</ul>'+(r.length>40?'<p class="nota">Mostrando 40 de '+r.length+'. Escreva mais uma letra para diminuir a lista.</p>':'')}
+  $('#fichas').innerHTML=h;
+  const av=$('#aviso');av.innerHTML='';conta.textContent='';
+  if(on&&!fs.length){
+    const fora=AREAS.filter(a=>a.id!==area.id).map(a=>[a,acha(t,a.id),perguntas(t,a.id).l.length]).filter(x=>x[1].length||(!pg.l.length&&x[2]));
+    if(!pg.l.length)conta.textContent='“'+t+'” não aparece '+area.em+'.'+(fora.length?' Encontrei em outra parte do site:':'');
+    else if(fora.length)conta.textContent='Não há ficha de “'+t+'” '+area.em+', só as perguntas abaixo. Encontrei em outra parte do site:';
+    fora.forEach(x=>av.appendChild(botao('Ver '+(x[1].length===1?x[1][0].x.n+' ':'')+x[0].em,()=>troca(x[0].id,true))));
+    if(!pg.l.length&&!fora.length){const s=quase(t);if(s.length){conta.textContent+=' Você quis dizer:';s.forEach(f=>av.appendChild(botao(f.x.n+(f.ar===area.id?'':', '+A(f.ar).em),()=>{troca(f.ar,true);q.value=f.x.n;busca()})))}else conta.textContent+=' Veja abaixo o que dá para pesquisar.'}
+  }
+}
+const botao=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',f);return b};
+function troca(id,mantem){
+  area=A(id);$$('.abas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.area===id));if(!mantem||!D[id])q.value='';
+  $('form').hidden=!D[id];$('label').textContent=area.rotulo;q.placeholder=area.exemplo;
+  const s=$('.sug');s.textContent='';if(area.sugestoes.length){s.append(Object.assign(document.createElement('span'),{textContent:'Experimente:'}));area.sugestoes.forEach(t=>s.append(botao(t,()=>{q.value=t;digitou();descer()})))}
+  $('#pode').innerHTML=area.pode.map(x=>'<li>'+esc(x)+'</li>').join('');$('#nao').innerHTML=area.nao.map(x=>'<li>'+esc(x)+'</li>').join('');
+  $('#todos').open=false;$('summary').textContent=area.lista;$('.nomes').innerHTML=F.filter(f=>f.ar===id&&(id!=='copa'||f.tipo==='sel')).map(f=>'<li>'+link(f)+'</li>').join('');
+  busca();
+}
+// endereço: #cruzeiro (parte do site), #cruzeiro/gabriel-barbosa (ficha), #gabriel-ou-kaio (pergunta)
 function abrir(){
-  let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}
-  const a=I[id]?document.getElementById(id):null;
-  $$('article.aberto').forEach(x=>x.classList.remove('aberto'));$('#inicio').hidden=!!a;voltar.hidden=!a;
-  if(a){a.classList.add('aberto');document.title=a.querySelector('h2').textContent;voltar.scrollIntoView();a.focus({preventScroll:true})}
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  const art=I[h]?document.getElementById(h):null,f=porH[h],alvo=art||f,ar=art?itens.find(i=>i.li.dataset.id===h).area:f?f.ar:A(h)?h:null;
+  if(ar&&ar!==area.id)troca(ar);
+  $$('article.aberto').forEach(x=>x.classList.remove('aberto'));$('#inicio').hidden=!!alvo;voltar.hidden=!alvo;const fi=$('#ficha');fi.hidden=!f;fi.innerHTML=f?monta(f):'';
+  if(alvo){const el=art||fi;if(art)art.classList.add('aberto');document.title=el.querySelector('h2').textContent;voltar.scrollIntoView();el.focus({preventScroll:true})}
   else{document.title=titulo;scrollTo(0,rolagem)}
 }
-lista.addEventListener('click',()=>{rolagem=scrollY});
-q.addEventListener('input',()=>{if(location.hash){rolagem=0;history.pushState(null,'',location.pathname+location.search);abrir()}busca()});
-$$('.sug button').forEach(b=>b.addEventListener('click',()=>{q.value=b.textContent;q.dispatchEvent(new Event('input'))}));
-$$('.temas button').forEach(b=>b.addEventListener('click',()=>{tema=b.dataset.tema;$$('.temas button').forEach(x=>x.setAttribute('aria-pressed',x===b));busca()}));
-voltar.addEventListener('click',()=>{history.pushState(null,'',location.pathname+location.search);abrir()});
+const inicio=()=>{history.pushState(null,'','#'+area.id);abrir()};
+function digitou(){if(!$('#inicio').hidden)busca();else{rolagem=0;inicio();busca()}}
+$('#inicio').addEventListener('click',e=>{if(e.target.closest('a'))rolagem=scrollY});
+// no celular o topo ocupa a tela: ao confirmar, desce até o resultado
+const descer=()=>{q.blur();const y=$('#inicio').getBoundingClientRect().top;if(innerWidth<=620||y>innerHeight*.7)scrollTo(0,scrollY+y-8)};
+$('form').addEventListener('submit',e=>{e.preventDefault();descer()});
+q.addEventListener('input',digitou);
+$$('.abas button').forEach(b=>b.addEventListener('click',()=>{rolagem=scrollY;troca(b.dataset.area);inicio()}));
+voltar.addEventListener('click',inicio);
 addEventListener('hashchange',abrir);addEventListener('popstate',abrir);
-busca();abrir();
+troca(area.id);abrir();
 })();
 </script>
 </body>
